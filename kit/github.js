@@ -6,13 +6,17 @@ const TTL = 60 * 60e3, OLD = 7 * 24 * 3600e3, store = new Map();
 export class Oops extends Error { constructor(msg, hint = '') { super(msg); this.hint = hint; } }
 const tokens = () => (process.env.GITHUB_TOKENS || process.env.GITHUB_TOKEN || '').split(',').map(s => s.trim()).filter(Boolean);
 let turn = 0;
-/** keep an answer for an hour: in this server's memory, and on the shared shelf when there is one. If GitHub is down or tired, an old answer beats an error */
+/** keep an answer for an hour: in this server's memory, and on the shared shelf when there is one. Once there is an old answer nobody waits long: if GitHub needs more than a moment, the old one is shown and the new one is ready for the next visitor */
+const PATIENCE = 1500;
 export async function cached(key, fn, ttl = TTL) {
   const h = store.get(key), now = Date.now(); if (h && (h.busy || now - h.at < ttl)) return h.busy || h.v;
   const busy = (async () => {
     const s = ttl >= TTL ? await take(key) : null; if (s && now - s.at < ttl) { store.set(key, s); return s.v; }
-    try { const v = await fn(); store.set(key, { v, at: Date.now() }); if (ttl >= TTL) after(lay(key, v)); return v; }
-    catch (e) { const old = [h, s].find(x => x?.v && now - x.at < OLD); if (old && !e.gone) { store.set(key, { v: old.v, at: now - ttl + 60e3 }); return old.v; } store.delete(key); throw e; }
+    const old = [h, s].filter(x => x?.v && now - x.at < OLD).sort((a, b) => b.at - a.at)[0], fresh = (async () => {
+      try { const v = await fn(); store.set(key, { v, at: Date.now() }); if (ttl >= TTL) after(lay(key, v)); return v; }
+      catch (e) { if (old && !e.gone) { store.set(key, { v: old.v, at: now - ttl + 60e3 }); return old.v; } store.delete(key); throw e; }
+    })(); if (!old) return fresh;
+    after(fresh); return Promise.race([fresh, new Promise(ok => { const t = setTimeout(() => ok(old.v), PATIENCE); t.unref?.(); fresh.finally(() => clearTimeout(t)).catch(() => {}); })]);
   })(); store.set(key, { ...h, busy }); if (store.size > 3000) store.delete(store.keys().next().value); return busy;
 }
 /** let something finish after the answer has gone out, also on a server that goes to sleep at once */
