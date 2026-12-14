@@ -15,6 +15,7 @@ if (A[0] === 'lint') {
   const md = readFileSync(f, 'utf8'), sizes = {}; for (const [, u] of md.matchAll(/(?:src=["']|\]\()([^"')\s]+)/g)) if (!/^[a-z]+:|^#/i.test(u)) { const p = resolve(dirname(f), decodeURI(u.split(/[?#]/)[0])); if (existsSync(p)) sizes[u] = statSync(p).size; }
   const r = lint(md, { sizes }); console.log(`${r.score} of 100. ${r.images} pictures, ${r.words} words.${r.notes.length ? '' : ' Nothing to fix.'}`); for (const n of r.notes) console.log(`${{ stop: '✗', fix: '!', tip: '·' }[n.level]} ${n.text}${n.how ? '. ' + n.how : ''}`); process.exit(r.notes.some(n => n.level === 'stop') ? 1 : 0);
 }
+if (A[0] === 'action') { const { action } = await import('./kit/action.js'); process.exit(await action()); }
 if (A[0] === 'play') { const { play } = await import('./kit/play.js'); process.exit(await play(Object.fromEntries(A.slice(1).map(a => { const i = a.indexOf('='); return [a.slice(0, i), a.slice(i + 1)]; })))); }
 if (A[0] === 'readme') {
   const { WORLDS, WORLD_NAMES } = await import('./worlds/index.js'), { pack, packRole, packRepo, ROLES, toMarkdown, layoutOf } = await import('./kit/pack.js'), w = A[1], me = Object.fromEntries(A.slice(2).map(a => { const i = a.indexOf('='); return [a.slice(0, i), a.slice(i + 1)]; })), dir = resolve(me.out || 'my-readme');

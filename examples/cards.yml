@@ -1,5 +1,5 @@
 # Draws your cards as files in your own repository, four times a day.
-# Save it as .github/workflows/cards.yml, next to a readme-store.json in the root.
+# Save it as .github/workflows/cards.yml. Then open the Actions tab and press "Run workflow" once.
 name: Cards
 on:
   schedule: [{ cron: '23 */6 * * *' }]   # 23 past, because GitHub is busiest on the hour and may skip a run then
@@ -10,9 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: SAPTARSHI-coder/readme-store@main
-      - run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets
-          git diff --cached --quiet || (git commit -m "New numbers" && git push)
+      - uses: SAPTARSHI-coder/readme-store@v1
+        with:
+          world: neoncity
+          cards: season, pet, saga

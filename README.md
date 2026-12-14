@@ -104,19 +104,38 @@ node cli.js streak user=your-name style=wide out=assets/streak.svg
 
 Want your own? Put this folder on Vercel with a `GITHUB_TOKEN`, a classic token with no scopes ticked. It stays on the server, and people who use your links never see it. More visitors than one token can handle? `GITHUB_TOKENS` takes several, separated by commas, and with `KV_REST_API_URL` and `KV_REST_API_TOKEN` (Upstash for Redis, in the Storage tab of Vercel) all servers share what they have already asked. `ONLY_USERS=name1,name2` keeps a server to yourself.
 
-**On a schedule**, with the GitHub Action. Put this in `readme-store.json`, then run the Action from a workflow that commits the result:
+**On a schedule**, with the GitHub Action. Save this as `.github/workflows/cards.yml`, then press **Run workflow** once in the Actions tab:
+
+```yaml
+name: Cards
+on:
+  schedule: [{ cron: '23 */6 * * *' }]
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: SAPTARSHI-coder/readme-store@v1
+        with:
+          world: neoncity
+          cards: season, pet, saga
+```
+
+It draws `assets/season.svg`, `assets/pet.svg` and `assets/saga.svg`, saves them, and shows you the lines to paste into your README. Add a look after a colon, like `pet:camp` or `calendar:bricks`. If GitHub is down that day, the old pictures stay.
+
+Want every setting? Put a `readme-store.json` in the repository, and it takes over:
 
 ```json
 {
-  "defaults": { "user": "your-name", "theme": "neoncity" },
+  "defaults": { "theme": "neoncity" },
   "cards": [
     { "card": "saga", "style": "neoncity", "out": "assets/saga.svg" },
     { "card": "graph", "style": "area", "out": "assets/graph.svg" }
   ]
 }
 ```
-
-If GitHub is down that day, the old picture stays. [`examples/cards.yml`](examples/cards.yml) is a workflow you can copy.
 
 > [!WARNING]
 > **GitHub switches off scheduled workflows after 60 days without activity in a public repository.** Your pictures then stop changing, and nothing looks broken. The commits this workflow makes count as activity, so it normally keeps itself awake. If yours has gone quiet, open the **Actions** tab, pick the workflow and press **Enable workflow**.

@@ -13,3 +13,10 @@ jobs:
         with: { node-version: 22 }
       - run: node cli.js lint README.md
       - run: node --test
+  action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+        with: { user: octocat, world: tide, cards: 'season, pet:camp, calendar:bricks, saga', folder: drawn, commit: 'false' }
+      - run: for f in season pet calendar saga; do grep -q '<svg' "drawn/$f.svg"; grep -oE '<title>[^<]*' "drawn/$f.svg"; done

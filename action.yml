@@ -1,12 +1,35 @@
 name: README Store
-description: Draws your README cards as files in your own repository, on a schedule.
-branding: { icon: image, color: orange }
+description: Your GitHub as an anime. Season posters, live stats, a pet that eats commits. Drawn as SVG files in your own repository.
+author: Saptarshi Sadhu
+branding: { icon: film, color: red }
 inputs:
-  config: { description: Path to your readme-store.json, default: readme-store.json }
-  token: { description: Token used to read public GitHub data, default: '${{ github.token }}' }
+  user: { description: Whose GitHub numbers to draw. The owner of the repository if you leave it out, default: '${{ github.repository_owner }}' }
+  world: { description: 'One of the 24 worlds, like ronin, neoncity, tide, starlight or dungeon. Any theme works too', default: neoncity }
+  cards: { description: 'Which pieces, with a look if you want one: season, pet:camp, calendar:bricks', default: 'season, pet, saga' }
+  folder: { description: Where the pictures go, default: assets }
+  commit: { description: Save the pictures to the repository. Use false to do that yourself, default: 'true' }
+  config: { description: 'Path to a readme-store.json, for full control. It replaces world and cards', default: '' }
+  token: { description: Used only to read public numbers from GitHub, default: '${{ github.token }}' }
 runs:
   using: composite
   steps:
-    - shell: bash
-      env: { GITHUB_TOKEN: '${{ inputs.token }}', CONFIG: '${{ inputs.config }}' }
-      run: node "$GITHUB_ACTION_PATH/cli.js" --config "$CONFIG"
+    - name: Draw
+      shell: bash
+      env:
+        GITHUB_TOKEN: ${{ inputs.token }}
+        RS_USER: ${{ inputs.user }}
+        RS_WORLD: ${{ inputs.world }}
+        RS_CARDS: ${{ inputs.cards }}
+        RS_FOLDER: ${{ inputs.folder }}
+        RS_CONFIG: ${{ inputs.config }}
+      run: node "$GITHUB_ACTION_PATH/cli.js" action
+    - name: Save
+      if: inputs.commit == 'true'
+      shell: bash
+      run: |
+        cd "$GITHUB_WORKSPACE"
+        git rev-parse --git-dir > /dev/null 2>&1 || { echo "::error::Add actions/checkout before this step, so the pictures can be saved"; exit 1; }
+        git add --pathspec-from-file="$RUNNER_TEMP/readme-store.txt"
+        if git diff --cached --quiet; then echo "Nothing changed"; exit 0; fi
+        git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "New numbers for my README"
+        git push || { git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" pull -q --rebase && git push; }
