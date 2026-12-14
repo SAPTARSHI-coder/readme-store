@@ -102,7 +102,7 @@ node cli.js streak user=your-name style=wide out=assets/streak.svg
 ![Streak](https://readme-store.coldempire.de/streak?user=your-name&style=wide)
 ```
 
-Want your own? Put this folder on Vercel with a `GITHUB_TOKEN`, a classic token with no scopes ticked. It stays on the server, and people who use your links never see it. More visitors than one token can handle? `GITHUB_TOKENS` takes several, separated by commas, and with `KV_REST_API_URL` and `KV_REST_API_TOKEN` (Vercel KV or Upstash) all servers share what they have already asked. `ONLY_USERS=name1,name2` keeps a server to yourself.
+Want your own? Put this folder on Vercel with a `GITHUB_TOKEN`, a classic token with no scopes ticked. It stays on the server, and people who use your links never see it. More visitors than one token can handle? `GITHUB_TOKENS` takes several, separated by commas, and with `KV_REST_API_URL` and `KV_REST_API_TOKEN` (Upstash for Redis, in the Storage tab of Vercel) all servers share what they have already asked. `ONLY_USERS=name1,name2` keeps a server to yourself.
 
 **On a schedule**, with the GitHub Action. Put this in `readme-store.json`, then run the Action from a workflow that commits the result:
 
