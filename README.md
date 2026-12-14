@@ -4,7 +4,7 @@
 
 24 anime and series worlds for your GitHub README. Pick one and the whole page follows: poster, stats, cards, loops. All of it moves, all of it matches.
 
-**[Play your year](https://readme-store.coldempire.de/season)** or **[step into the store](https://readme-store.coldempire.de)**. No login, no install.
+**[Play your year](https://readme-store.coldempire.de/season)** or **[step into the store](https://readme-store.coldempire.de)**. No login, no install. New to this? Here is [how to make a GitHub profile README](https://readme-store.coldempire.de/guide), and here are [all 24 worlds](https://readme-store.coldempire.de/worlds).
 
 <p align="center"><img src="gallery/readme/worlds.webp" width="100%" alt="The posters of all 24 worlds, from Power Up to Dead Road"></p>
 

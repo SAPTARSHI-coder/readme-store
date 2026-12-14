@@ -43,8 +43,10 @@ const A = $('.acts'), act = (i, t, f, cls = '') => { const b = el(`<button type=
 act('download', 'Save the picture', async () => { save(await picture(), name('png')); say('Picture saved', 'download'); }, 'solid');
 if (KIND) act('play', 'Make a video', async tell => { $('.note').textContent = 'This plays the whole season once, about 21 seconds. Stay on this page.'; const b = await reel(tell); save(b, name(KIND.includes('mp4') ? 'mp4' : 'webm')); $('.note').textContent = ''; say('Video saved', 'download'); });
 if (navigator.canShare?.({ files: [new File([''], 'a.png', { type: 'image/png' })] })) act('link', 'Share', async () => navigator.share({ files: [new File([await picture()], name('png'), { type: 'image/png' })], text: words(), url: where() }));
+const said = () => words() + ' What was yours?', open2 = u => window.open(u, '_blank', 'noopener');
+act('arrow-up-right', 'Post on X', () => open2('https://x.com/intent/post?' + new URLSearchParams({ text: said(), url: where() }))); act('arrow-up-right', 'Share on LinkedIn', () => { const c = copy(`${said()}\n\n${where()}`, 'Your text is copied. Paste it into the post'); open2('https://www.linkedin.com/sharing/share-offsite/?' + new URLSearchParams({ url: where() })); return c; });
 act('copy', 'Copy the link', () => copy(where(), 'Link copied')); act('code', 'Put it in my README', () => copy(`[![My ${d.year} as an anime season](${home ? BASE : location.origin}/season.svg?${qs({ user: d.user, style: world })})](${where()})`, 'Copied. Paste it into README.md')); act('arrow-left', 'Play again', () => { going = true; bar(); show(1); play.scrollIntoView({ behavior: still ? 'auto' : 'smooth' }); });
-for (const f of [$('.gate form'), $('.again')]) f.onsubmit = e => { e.preventDefault(); start($('input', f).value); };
+for (const f of [$('.gate form'), $('.again')]) f.onsubmit = e => { e.preventDefault(); start($('input', f).value, d ? '' : P.get('world')); };
 let rs, was = tall(); addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(() => { if (d && was !== tall()) { was = tall(); show(at || 1); } }, 300); });
 if (P.get('user')) start(P.get('user'), P.get('world')); else { $('.gate input').value = remember('rsUser'); } if (tall()) { shape = 'story'; }
 window.season = { picture, reel, get data() { return d; } };

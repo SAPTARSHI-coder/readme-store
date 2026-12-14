@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="light">
+<head>
+<title>How to make a GitHub profile README (step by step)</title>
+<meta name="description" content="Make a GitHub profile README in about ten minutes: the special repository, what to write, live cards, dark mode, and what GitHub allows and removes.">
+<!--head-->
+<link rel="stylesheet" href="/ui/pages.css">
+</head>
+<body>
+<!--nav-->
+<main>
+<section class="wrap top read" style="padding-bottom:0"><h1 style="font-size:clamp(42px,6vw,78px)">How to make a GitHub profile README</h1><p class="lede" style="font-size:20px">It is the page people see first when they open your GitHub profile. You need one repository, one file and about ten minutes.</p></section>
+<article class="read">
+<h2 id="repository">1. Make the special repository</h2>
+<ol><li>On GitHub, <a href="https://github.com/new">create a new repository</a>.</li><li>Give it <b>exactly the same name as your username</b>. If you are <code>ada</code>, the repository is <code>ada/ada</code>.</li><li>Make it <b>public</b>.</li><li>Tick <b>Add a README file</b>, then create it.</li></ol>
+<p>Whatever you write in that <code>README.md</code> now shows at the top of your profile. If it does not, check the three usual reasons: the name does not match, the repository is private, or the file is empty.</p>
+<h2 id="words">2. Say who you are in three lines</h2>
+<p>Most visitors stay for a few seconds. Tell them what you do, what you are working on, and where to find you.</p>
+<div class="box"><code># Hi, I'm Ada
+
+I build small web tools, mostly in TypeScript.
+Right now I'm making a map of every public bench in my city.
+
+[Website](https://example.com) · [LinkedIn](https://www.linkedin.com/in/your-name)</code><button type="button" class="btn sm" data-copy>Copy</button></div>
+<h2 id="live">3. Add one live card</h2>
+<p>A card is just a picture with an address, so it takes one line. This one shows your real streak and numbers, and it updates by itself. Change <code>YOUR-NAME</code> to your username.</p>
+<img src="/saga.svg?style=lantern&amp;demo=1" width="840" height="250" loading="lazy" alt="Streak and stats card in the Lantern Path world">
+<div class="box"><code>![My GitHub stats](https://readme-store.coldempire.de/saga.svg?user=YOUR-NAME&amp;style=lantern)</code><button type="button" class="btn sm" data-copy>Copy</button></div>
+<p>One or two cards are enough. Twelve badges and five counters make people scroll past the part about you. You can see <a href="/browse">every card here</a>, or pick one of <a href="/worlds">24 matching themes</a>.</p>
+<h2 id="projects">4. Show two projects, not ten</h2>
+<p>Choose the two you would like to be asked about. For each one, write what it does in a single honest sentence and link to it. Your pinned repositories already show the rest.</p>
+<h2 id="dark">5. Look at it in dark mode and on a phone</h2>
+<p>Many people use GitHub in dark mode, so black text in a transparent picture disappears. Either use pictures with their own background, or give GitHub two versions:</p>
+<div class="box"><code>&lt;picture&gt;
+  &lt;source media="(prefers-color-scheme: dark)" srcset="dark.svg"&gt;
+  &lt;img alt="What the picture shows" src="light.svg"&gt;
+&lt;/picture&gt;</code><button type="button" class="btn sm" data-copy>Copy</button></div>
+<h2 id="allowed">What works in a README, and what GitHub removes</h2>
+<table><thead><tr><th>You want</th><th>Does it work?</th></tr></thead><tbody><tr><td>Animation</td><td>Yes, inside a picture: an animated SVG or a GIF.</td></tr><tr><td>JavaScript</td><td>No. Scripts never run in a README.</td></tr><tr><td>Your own CSS</td><td>No. Style tags and style attributes are removed. Colours and fonts have to be inside the picture.</td></tr><tr><td>HTML</td><td>Some of it: <code>img</code>, <code>table</code>, <code>details</code>, <code>picture</code>, and <code>align</code> to centre things.</td></tr><tr><td>Pictures from other sites</td><td>Yes. GitHub loads them through its own proxy and may keep a copy for a while.</td></tr></tbody></table>
+<h2 id="stuck">Why is my card not updating?</h2>
+<ul><li><b>It is a saved copy.</b> GitHub and the card service both keep pictures for a while. Wait a few hours before you change anything.</li><li><b>The service is busy or gone.</b> Open the picture’s address in a new tab. If it fails there too, the problem is not your README.</li><li><b>Your workflow went to sleep.</b> GitHub switches off scheduled workflows after 60 days without activity in a public repository. Open the Actions tab and switch it on again.</li></ul>
+<h2 id="check">Check yours before you share it</h2>
+<p>The <a href="/roast">README roast</a> reads your profile page, finds dead images and missing parts, and shows you a better version next to it. It jokes about the page, never about you.</p>
+<p class="row"><a class="btn solid lg" href="/studio">Build yours in the Studio</a><a class="btn lg" href="/roast">Check my README</a></p>
+</article>
+</main>
+<!--foot-->
+<script type="module" src="/ui/pages.js"></script>
+</body>
+</html>
