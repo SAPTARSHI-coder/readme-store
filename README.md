@@ -148,4 +148,4 @@ It says what GitHub would remove or break: scripts and styles, unclosed tags, pi
 
 - GitHub now shares star dates only with a repository's owner, so `stars` needs the owner's token.
 - Visitor counts need a free key-value store online (`KV_REST_API_URL`, `KV_REST_API_TOKEN`). On your own machine they use a small file.
-- The code and pictures are MIT ([`LICENSE`](LICENSE)). Letters come from Geist and Alegreya (SIL Open Font License 1.1, `kit/FONTS.LICENSE`). Line icons are Lucide (ISC, `kit/lucide.LICENSE`). Some tech marks follow Simple Icons (CC0). Logos belong to their owners.
+- The code and pictures are MIT ([`LICENSE`](LICENSE), and [`NOTICE`](NOTICE) for what others made). Letters come from Geist and Alegreya (SIL Open Font License 1.1, `kit/FONTS.LICENSE`). Line icons are Lucide (ISC, `kit/lucide.LICENSE`). Some tech marks follow Simple Icons (CC0). Logos belong to their owners.
