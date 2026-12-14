@@ -1,0 +1,37 @@
+// Reads a README the way GitHub will, and says what would go wrong. Plain text in, notes out. Imports nothing.
+// Other people's picture services. Every line was tried on 14 Dec 2026, also with the name GitHub's own image proxy uses.
+// [address, what is wrong, what to do, how bad]   stop = the picture is gone, fix = it will be, tip = it works, but the project has moved on
+const SERVICES = [
+  [/github-profile-trophy\.vercel\.app/i, 'github-profile-trophy has been switched off', 'Try trophies', 'stop'],
+  [/github-readme-activity-graph\.vercel\.app/i, 'github-readme-activity-graph has been switched off', 'Try graph', 'stop'],
+  [/hits\.seeyoufarm\.com/i, 'hits.seeyoufarm.com has closed', 'Try views', 'stop'],
+  [/\.glitch\.me/i, 'Glitch has closed, and every picture on it with it', 'Try the same piece from here', 'stop'],
+  [/skyline\.github\.com/i, 'The GitHub Skyline website is gone', 'Try city', 'stop'],
+  [/forthebadge\.com/i, 'forthebadge.com stops showing badges on 31 December 2026', 'Try badge', 'fix'],
+  [/(next|api)\.ossinsight\.io/i, 'OSSInsight has shut down, so its pictures never change again', 'Try graph or stars', 'fix'],
+  [/github-readme-stats\.vercel\.app/i, 'github-readme-stats is no longer looked after, and its free server has been paused before', 'Try stats, or save your cards as files', 'tip'],
+  [/github-readme-streak-stats\.herokuapp\.com/i, 'This streak card has moved to streak-stats.demolab.com', 'The old address still answers, for now', 'tip'],
+  [/readme-typing-svg\.herokuapp\.com/i, 'This typing text has moved to readme-typing-svg.demolab.com', 'The old address still answers, for now', 'tip'],
+];
+const VOID = new Set(['img', 'br', 'hr', 'source', 'input', 'wbr', 'col']);
+/** { score: 0 to 100, notes: [{ level: 'stop' | 'fix' | 'tip', text, how }] } ; sizes = { address: bytes } when known */
+export function lint(md, { sizes = {}, own = '' } = {}) {
+  const notes = [], add = (level, text, how = '') => notes.push({ level, text, how }), src = String(md || ''), body = src.replace(/```[\s\S]*?```/g, '').replace(/`[^`\n]*`/g, '').replace(/<!--[\s\S]*?-->/g, '');
+  if (!body.trim()) return { score: 0, notes: [{ level: 'stop', text: 'This README is empty', how: 'Start with one line about who you are' }], images: 0, words: 0 };
+  const tags = [...body.matchAll(/<(\/?)([a-z][a-z\d-]*)((?:"[^"]*"|'[^']*'|[^>"'])*)>/gi)].map(m => ({ close: !!m[1], name: m[2].toLowerCase(), at: m[3], self: /\/\s*$/.test(m[3]) })), attr = (a, n) => a.match(new RegExp(`(?:^|\\s)${n}\\s*=\\s*("([^"]*)"|'([^']*)'|([^\\s>]+))`, 'i')), val = (a, n) => { const m = attr(a, n); return m ? (m[2] ?? m[3] ?? m[4] ?? '') : null; };
+  const pics = [...tags.filter(t => t.name === 'img' && !t.close).map(t => ({ url: val(t.at, 'src') || '', alt: val(t.at, 'alt') })), ...[...body.matchAll(/!\[([^\]]*)\]\(\s*<?([^)\s>]+)/g)].map(m => ({ url: m[2], alt: m[1] }))], text = body.replace(/<[^>]+>/g, ' ').replace(/!\[[^\]]*\]\([^)]*\)/g, ' ').replace(/\]\([^)]*\)/g, ' ').replace(/[#*_>|\-=[\]()]/g, ' ').replace(/https?:\S+/g, ' '), words = (text.match(/[\p{L}\p{N}]{2,}/gu) || []).length;
+  const bad = [...new Set(tags.filter(t => /^(script|style|iframe|object|embed|form|button|svg|video)$/.test(t.name) && !t.close).map(t => t.name))]; if (bad.length) add('stop', `GitHub removes <${bad.join('>, <')}>`, 'Use a picture instead');
+  if (tags.some(t => attr(t.at, 'style') || attr(t.at, 'class') || /\son[a-z]+\s*=/i.test(t.at))) add('fix', 'GitHub removes style, class and on… settings', 'Use width and align');
+  const open = []; for (const t of tags) { if (VOID.has(t.name) || t.self) continue; if (!t.close) open.push(t.name); else { const i = open.lastIndexOf(t.name); if (i >= 0) open.splice(i, 1); else if (t.name !== 'p') add('fix', `There is a </${t.name}> with nothing to close`, 'Remove it'); } } const left = [...new Set(open.filter(n => !['p', 'li', 'td', 'tr', 'th', 'dt', 'dd'].includes(n)))]; if (left.length) add('stop', `<${left.join('>, <')}> is never closed`, 'Everything after it can look wrong');
+  for (const m of body.matchAll(/<picture\b[^>]*>([\s\S]*?)<\/picture>/gi)) { if (!/<img\b/i.test(m[1])) add('stop', 'A <picture> has no <img> inside, so nothing shows', 'Add an <img> as the last item'); if (/<source\b/i.test(m[1]) && !/srcset\s*=/i.test(m[1])) add('stop', 'A <source> has no srcset', 'Use srcset, not src'); }
+  if ((src.match(/```/g) || []).length % 2) add('stop', 'A code block is never closed', 'Add ``` after it');
+  const hole = [...new Set((body.match(/YOUR-[A-Z]+|\bowner\/name\b|you@example\.com|username\/username/g) || []))]; if (hole.length) add('stop', `Still a placeholder: ${hole.slice(0, 4).join(', ')}`, 'Put your own in');
+  const noalt = pics.filter(p => p.alt === null).length; if (noalt) add('fix', `${noalt} ${noalt === 1 ? 'picture has' : 'pictures have'} no alt text`, 'Say what it shows, for people who cannot see it');
+  if (pics.some(p => /^data:/i.test(p.url))) add('stop', 'GitHub does not show data: pictures', 'Save it as a file in the repository'); if (pics.some(p => /^http:/i.test(p.url))) add('fix', 'A picture uses http, not https', 'Change the address'); if (pics.some(p => /^(file:|[a-z]:\\|\/Users\/)/i.test(p.url))) add('stop', 'A picture points at your own computer', 'Put the file in the repository'); if (pics.some(p => !p.url)) add('stop', 'A picture has no address');
+  for (const [re, what, how, level] of SERVICES) if (pics.some(p => re.test(p.url))) add(level, level === 'stop' || !/^g/.test(what) ? cap(what) : what, how);
+  const heavy = Object.entries(sizes).filter(([, v]) => v > 1.5e6), total = Object.values(sizes).reduce((a, v) => a + v, 0); if (heavy.length) add('fix', `${heavy.length} ${heavy.length === 1 ? 'picture is' : 'pictures are'} over 1.5 MB`, 'GitHub loads them slowly, above all on phones'); if (total > 8e6) add('fix', `All pictures together weigh ${(total / 1e6).toFixed(1)} MB`, 'Aim for less than 8 MB'); const gifs = pics.filter(p => /\.gif(\?|$)/i.test(p.url)).length; if (gifs > 4) add('tip', `${gifs} GIFs on one page`, 'The SVG versions are lighter and sharper');
+  if (pics.length > 45) add('fix', `${pics.length} pictures`, 'People stop scrolling. Keep the best third'); const shields = pics.filter(p => /shields\.io|badge/i.test(p.url)).length; if (shields > 14) add('tip', `${shields} separate badges`, 'One icon row says the same in a single picture');
+  const told = words + pics.reduce((a, p) => a + (String(p.alt || '').match(/[\p{L}\p{N}]{2,}/gu) || []).length, 0); if (told < 12) add('fix', 'There are almost no words', 'Search engines and screen readers only see text'); if (!/^#{1,3}\s|<h[1-3]/mi.test(body) && words > 60) add('tip', 'No headings', 'Two or three help people skim'); const links = [...body.matchAll(/(?<!!)\[[^\]]+\]\([^)]+\)/g)].length + tags.filter(t => t.name === 'a' && attr(t.at, 'href')).length + (body.match(/https?:\/\//g) || []).length - pics.filter(p => /^https?:/.test(p.url)).length; if (links < 1) add('fix', 'Nothing to click', 'Add one link to your work and one to reach you'); if (/href\s*=\s*["']#?["']/.test(body)) add('fix', 'A link goes nowhere', 'Fill in its address');
+  const cost = { stop: 18, fix: 8, tip: 3 }, score = Math.max(0, 100 - notes.reduce((a, n) => a + cost[n.level], 0)); return { score, notes, images: pics.length, words, gifs, shields, links: Math.max(0, links) };
+}
+const cap = s => s[0].toUpperCase() + s.slice(1);

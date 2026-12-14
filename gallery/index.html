@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="light">
+<head>
+<title>README Store</title>
+<meta name="description" content="Pick an anime or series world and your whole GitHub README follows: poster, stats, cards and loops, all moving, all matching.">
+<!--head-->
+<link rel="stylesheet" href="/ui/home.css"><link rel="modulepreload" href="/ui/home.js"><link rel="modulepreload" href="/ui/ui.js"><link rel="modulepreload" href="/ui/icons.js"><link rel="modulepreload" href="/pack.js"><link rel="preload" href="/catalogue.json" as="fetch" crossorigin>
+</head>
+<body>
+<!--nav-->
+<main>
+<section class="hero" id="top">
+  <div class="stage" aria-hidden="true"><!--first--></div>
+  <div class="lead wrap"><h1>Your GitHub deserves an opening scene</h1><p class="lede">Pick a world and your whole README follows: poster, stats, cards, loops. All of it moves. All of it matches.</p><form class="ask"><label class="fld"><svg class="i" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><input name="user" placeholder="Your GitHub username" aria-label="Your GitHub username" autocomplete="off" autocapitalize="off" spellcheck="false"></label><button class="btn solid lg">See mine</button></form></div>
+  <div class="dock wrap"><div class="tray"><button class="turn" type="button"></button><div class="now" aria-live="polite"><b></b><span></span></div><div class="reel" role="group" aria-label="Choose a world"></div></div></div>
+</section>
+<section class="band wrap show" id="page"><div class="side"><h2>Everything matches</h2><p class="lede">Everything here wears <b class="wn"></b>. Put your name in once and every piece knows it.</p><form class="mine"></form><div class="seg fill" id="lay"></div><div class="do"><button class="btn solid" data-a="copy"></button><button class="btn" data-a="studio"></button><button class="btn" data-a="zip"></button></div><p class="note"></p></div>
+  <div class="win"><div class="tb"><i></i><i></i><i></i><span></span></div><div class="readme" tabindex="0" aria-label="Your README in this world"></div></div></section>
+<section class="band wrap" id="year"><div class="yr"><div class="say"><h2>Your year, as an anime season</h2><p class="lede">Seven scenes from your real numbers, and the hero they made of you. Save it as a picture or a video.</p><form action="/season"><label class="fld"><input name="user" placeholder="Your GitHub username" aria-label="Your GitHub username, for your season" autocomplete="off" autocapitalize="off" spellcheck="false"></label><button class="btn solid">Play my year</button></form></div><div class="trio"></div></div></section>
+<section class="band wrap" id="worlds"><div class="head"><div><h2>Every world</h2></div><div class="seg" id="kind"><button type="button" data-v="" aria-pressed="true">All</button><button type="button" data-v="anime" aria-pressed="false">Anime</button><button type="button" data-v="series" aria-pressed="false">Series</button></div></div><div class="wall"></div></section>
+<div id="rails"></div>
+<section class="band wrap" id="maker"><div class="head"><div><h2>Cast yourself as the lead</h2><p class="lede">They blink and breathe. Put them on a trading card, in a manga, or let them stand alone.</p></div></div><div class="maker"></div></section>
+<section class="band" id="loops"><div class="wrap head"><div><h2>Small scenes that never end</h2><p class="lede">Sharp SVG for your README, GIF for everywhere else.</p></div><a class="btn" href="/browse#loops"></a></div><div class="belt"></div></section>
+<section class="band wrap two" id="more"><a class="duo blip" href="/roast"><div><h2>Is yours any good?</h2><p class="lede">Blip reads your README and says what everyone is too polite to say. Then shows you a better one.</p><span class="btn solid">Roast my README</span></div><img alt="Blip the ghost, holding a magnifying glass" loading="lazy" src="/mascot.svg?style=review"></a><a class="duo desk" href="/studio"><div><h2>Move every piece yourself</h2><p class="lede">Drag, swap and restyle on a real page. Take it away as files, text or a link.</p><span class="btn solid">Open the Studio</span></div><img alt="The Studio, with pieces on the left and a README in the middle" loading="lazy" src="/ui/art/studio.webp"></a></section>
+</main>
+<!--foot-->
+<script type="module" src="/ui/home.js"></script>
+</body>
+</html>

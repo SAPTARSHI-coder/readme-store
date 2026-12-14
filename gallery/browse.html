@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="light">
+<head>
+<title>Every piece, README Store</title>
+<meta name="description" content="Streaks, stats, cards, badges, banners, diagrams, loops and icons for a GitHub README. Try any theme on all of them at once, then copy one line.">
+<!--head-->
+<link rel="stylesheet" href="/ui/browse.css">
+</head>
+<body>
+<!--nav-->
+<main>
+<section class="wrap top"><h1>Every piece</h1><p class="lede" id="sum"></p></section>
+<div class="bar wrap"><div class="in"><div class="chips" id="cats" role="group" aria-label="Sections"></div><label class="fld"><svg class="i" viewBox="0 0 24 24"><path d="m21 21-4.340-4.340"/><circle cx="11" cy="11" r="8"/></svg><input type="search" placeholder="Filter" aria-label="Filter pieces" autocomplete="off" spellcheck="false"></label><button type="button" class="btn th" popovertarget="tp"><i></i><span></span></button></div></div>
+<div popover id="tp" class="pop"></div>
+<div id="list"></div>
+<p class="none wrap" hidden>Nothing by that name. Try “ninja”, “cat”, “streak” or “wanted”.</p>
+</main>
+<!--foot-->
+<script type="module" src="/ui/browse.js"></script>
+</body>
+</html>

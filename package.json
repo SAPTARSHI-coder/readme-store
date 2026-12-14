@@ -1,0 +1,39 @@
+{
+  "name": "readme-store",
+  "version": "1.0.0",
+  "description": "Your GitHub as an anime: worlds, live stats, a pet that eats commits, and your year as a season.",
+  "keywords": [
+    "readme",
+    "github-profile",
+    "github-readme",
+    "anime",
+    "svg",
+    "badges",
+    "streak",
+    "stats",
+    "github-wrapped",
+    "virtual-pet"
+  ],
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "readme-store": "cli.js"
+  },
+  "scripts": {
+    "dev": "node server.js",
+    "test": "node --test",
+    "build": "node tools/build.js",
+    "gifs": "node tools/gif.mjs",
+    "art": "node tools/art.mjs && node tools/shots.mjs",
+    "check": "node cli.js lint README.md && node tools/loopcheck.mjs && node --test",
+    "new": "node tools/new.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SAPTARSHI-coder/readme-store.git"
+  },
+  "bugs": "https://github.com/SAPTARSHI-coder/readme-store/issues"
+}

@@ -1,0 +1,27 @@
+# Lets visitors feed Blip on this profile. Made with README Store.
+name: Blip
+on:
+  issues: { types: [opened] }
+  schedule: [{ cron: '23 */6 * * *' }]   # not on the hour, when GitHub is busiest
+  workflow_dispatch:
+permissions: { contents: write, issues: write }
+concurrency: { group: blip, cancel-in-progress: false }
+jobs:
+  blip:
+    if: "github.event_name != 'issues' || startsWith(github.event.issue.title, 'blip: ')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { repository: SAPTARSHI-coder/readme-store, path: .store }
+      - run: node .store/cli.js play
+        env: { GITHUB_TOKEN: '${{ github.token }}' }
+      - run: |
+          rm -rf .store
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md assets
+          git diff --cached --quiet || (git commit -m "Blip had a visitor" && git pull --rebase && git push)
+      - if: github.event_name == 'issues'
+        env: { GH_TOKEN: '${{ github.token }}', N: '${{ github.event.issue.number }}' }
+        run: gh issue close "$N" --comment "$(cat "$RUNNER_TEMP/blip.txt")"

@@ -1,0 +1,12 @@
+name: Something looks wrong
+description: A picture, a page or a number is not right
+labels: [bug]
+body:
+  - type: input
+    id: link
+    attributes: { label: The link or command you used, placeholder: "/saga?user=octocat&style=neoncity" }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: What you saw, and what you expected, description: "A screenshot helps a lot. Drag it in here." }
+    validations: { required: true }

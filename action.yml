@@ -1,0 +1,12 @@
+name: README Store
+description: Draws your README cards as files in your own repository, on a schedule.
+branding: { icon: image, color: orange }
+inputs:
+  config: { description: Path to your readme-store.json, default: readme-store.json }
+  token: { description: Token used to read public GitHub data, default: '${{ github.token }}' }
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env: { GITHUB_TOKEN: '${{ inputs.token }}', CONFIG: '${{ inputs.config }}' }
+      run: node "$GITHUB_ACTION_PATH/cli.js" --config "$CONFIG"

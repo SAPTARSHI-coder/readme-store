@@ -1,0 +1,5 @@
+// The few line icons the pages themselves use, taken out of the big Lucide set. Run: node tools/ui-icons.mjs
+import { readFileSync, writeFileSync } from 'node:fs';
+const all = JSON.parse(readFileSync(new URL('../kit/lucide.json', import.meta.url), 'utf8'));
+const want = 'search user arrow-right arrow-left arrow-up-right copy check x download play pause shuffle sparkles sun moon layout-grid wand-sparkles plus undo-2 redo-2 trash-2 grip-vertical chevron-down chevron-left chevron-right link image smartphone monitor sliders-horizontal share-2 file-down menu palette type arrow-up arrow-down columns-2 rows-2 flame film puzzle pen-tool heart star external-link git-branch code info circle-alert lightbulb circle-x triangle-alert list-checks settings-2 layers panel-left save folder-down rotate-ccw eye lock lock-open command corner-down-left repeat-2 swords tv bot terminal'.split(' ');
+writeFileSync(new URL('../gallery/icons.js', import.meta.url), `// Made by tools/ui-icons.mjs from Lucide (ISC)\nexport const ICONS = ${JSON.stringify(Object.fromEntries(want.filter(k => all[k]).map(k => [k, all[k]])))};\n`);

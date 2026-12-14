@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="dark">
+<head>
+<title>Your year on GitHub, as an anime season</title>
+<meta name="description" content="Type a GitHub username and watch the year as the opening of a show. Then save it as a picture or a video.">
+<!--head-->
+<link rel="stylesheet" href="/ui/season.css">
+</head>
+<body>
+<!--nav-->
+<main>
+<section class="gate" id="gate"><div class="fan" aria-hidden="true"></div><div class="wrap ask"><h1>Your year, as an anime season</h1><p class="lede">Seven short scenes from your real GitHub numbers, and the hero they made of you.</p><form><label class="fld"><svg class="i" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><input placeholder="GitHub username" aria-label="GitHub username" autocomplete="off" autocapitalize="off" spellcheck="false"></label><button class="btn solid lg">Play my year</button></form><p class="bad" role="alert"></p></div></section>
+<section class="play" id="play" hidden aria-label="Your season"><div class="screen" tabindex="0" role="group" aria-roledescription="slides"><div class="film"></div><button type="button" class="side back" aria-label="Back"></button><button type="button" class="side on" aria-label="Next"></button></div><div class="bar"></div></section>
+<section class="end wrap" id="end" hidden><div class="shot"><img alt=""></div><div class="take"><h2></h2><p class="lede"></p><div class="seg fill" id="shape" role="group" aria-label="Shape"><button type="button" data-v="story" aria-pressed="false">Story</button><button type="button" data-v="square" aria-pressed="false">Square</button><button type="button" data-v="wide" aria-pressed="true">Wide</button></div><div class="acts"></div><p class="note" role="status"></p><h3>Another world</h3><div class="worlds" role="group" aria-label="Choose a world"></div><h3>A friend</h3><form class="again"><label class="fld"><input placeholder="Their GitHub username" aria-label="Their GitHub username" autocomplete="off" autocapitalize="off" spellcheck="false"></label><button class="btn">Play</button></form></div></section>
+</main>
+<!--foot-->
+<script type="module" src="/ui/season.js"></script>
+</body>
+</html>

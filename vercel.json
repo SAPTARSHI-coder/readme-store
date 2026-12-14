@@ -1,0 +1,38 @@
+{
+  "framework": null,
+  "buildCommand": "node tools/public.mjs",
+  "installCommand": "",
+  "outputDirectory": "public",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/api?__path=$1"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)\\.(woff2|webp|gif|png)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    },
+    {
+      "source": "/ui/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
+    }
+  ],
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "{components/**,kit/**,worlds/**,loops/*.js,gallery/*}",
+      "maxDuration": 25
+    }
+  }
+}

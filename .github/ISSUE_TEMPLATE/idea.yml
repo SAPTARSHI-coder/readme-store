@@ -1,0 +1,15 @@
+name: An idea
+description: A new world, piece, loop or page
+labels: [idea]
+body:
+  - type: dropdown
+    id: kind
+    attributes: { label: What is it, options: [A world, A piece, A loop, "A new look for a piece", Something else] }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: What should it look like, description: "Describe it or draw it, badly is fine. Please keep it original: no characters, logos or frames from real shows or games." }
+    validations: { required: true }
+  - type: checkboxes
+    id: mine
+    attributes: { label: Want to build it, options: [{ label: "Yes, please assign it to me" }] }

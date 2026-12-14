@@ -1,0 +1,15 @@
+.env
+.counts.json
+node_modules
+.DS_Store
+.claude
+.vercel
+# personal drafts, not part of the store
+readme-designs
+# made by tools/public.mjs when the store goes online
+public/ui
+public/loops
+public/*.js
+# posts, pictures and videos for the launch, not part of the store
+launch-kit
+LAUNCH.md
