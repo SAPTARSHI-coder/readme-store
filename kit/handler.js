@@ -42,6 +42,8 @@ const card = (t, { base = '', q = new URLSearchParams(), path = '' } = {}) => {
 /** one address for every page, so a search engine never sees the same page twice: people's own seasons count as /season */
 const main = base => process.env.VERCEL_PROJECT_PRODUCTION_URL ? 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL : base, search = ({ base, path = '' }) => base ? `<link rel="canonical" href="${attr(main(base) + '/' + path)}">${facts(path, main(base))}` : '';
 const html = async (page, status = 200, more = {}, made) => ({ status, body: (await whole(page, made)).replace('<!--card-->', () => card(page2.get(page) || '', more) + (status === 200 ? search(more) : '')), headers: { 'Content-Type': TYPE.html, 'Cache-Control': status === 200 ? 'public, max-age=0, s-maxage=600' : 'no-store', 'Content-Security-Policy': await guard(), ...SAFE } });
+/** tells Google who looks after the official address. A copy of the store on another address does not answer to it */
+const GOOGLE = 'googlee33c678c2d4eb411.html';
 /** accept = what the visitor's program would like: a person gets a page when something is missing, a README gets a card */
 export async function handle(url, accept = '', host = '') {
   const u = new URL(url, 'http://localhost'), path = (/^\/api\/?$/.test(u.pathname) && u.searchParams.has('__path') ? u.searchParams.get('__path') : decodeURIComponent(u.pathname)).replace(/^\/api(?=\/|$)/, '').replace(/^\/+|\/+$/g, ''), file = async (p, type, age = 86400) => ({ status: 200, body: await readFile(new URL(p, ROOT)), headers: { 'Content-Type': type, 'Cache-Control': `public, max-age=${age}`, ...SAFE } });
@@ -49,6 +51,7 @@ export async function handle(url, accept = '', host = '') {
   const page = { __proto__: null, '': 'index', 'index.html': 'index', browse: 'browse', studio: 'studio', roast: 'roast', season: 'season', guide: 'guide' }[path], base = site(host); if (page) return html(page, 200, { base, q: u.searchParams, path: page === 'index' ? '' : path });
   if (path === 'worlds') return html(path, 200, { base, path }, worldsPage()); const w = path.match(/^worlds\/([a-z]+)$/)?.[1]; if (w && isWorld(w)) return html(path, 200, { base, path }, worldPage(w, main(base)));
   if (path === 'sitemap.xml') return { status: 200, body: sitemap(main(base)), headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600, s-maxage=86400', ...SAFE } };
+  if (path === GOOGLE && host === 'readme-store.coldempire.de') return { status: 200, body: `google-site-verification: ${GOOGLE}`, headers: { 'Content-Type': TYPE.html, 'Cache-Control': 'public, max-age=3600', ...SAFE } };
   if (path === 'robots.txt') return { status: 200, body: `User-agent: *\nAllow: /\n${base ? `\nSitemap: ${main(base)}/sitemap.xml\n` : ''}`, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=3600', ...SAFE } };
   const ui = path.match(/^ui\/((?:art\/)?[a-z\d-]+\.([a-z\d]+))$/); if (ui && TYPE[ui[2]] && ui[2] !== 'html') try { return await file('gallery/' + ui[1], TYPE[ui[2]], /^(woff2|webp|png|jpg|svg)$/.test(ui[2]) ? 86400 : 0); } catch { return { status: 404, body: 'Not found', headers: SAFE }; }
   if (path === 'catalogue.json') return { status: 200, body: JSON.stringify(catalogue()), headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-cache', ...SAFE } };
