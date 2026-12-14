@@ -12,4 +12,4 @@ const styles = {
 };
 export default { name: 'views', title: 'Visitor counter', group: 'Live from GitHub', size: [190, 70], about: 'Counts visits, on an odometer, nixie tubes, a pocket calculator or a plain pill.', styles: Object.keys(styles), needs: 'key', replaces: 'komarev, visitorbadge, moe-counter', params: { key: 'any name for your counter, like your GitHub username', base: 'start from this number', digits: 'how many digits to show', label: 'the word on the pill' },
   load: async q => { const { bump } = await import('../../kit/count.js'); const k = String(q.key || q.user || '').slice(0, 80).replace(/[^\w./-]/g, ''); if (!k) throw Object.assign(new Error('Name your counter'), { hint: '?key=your-name' }); return { n: await bump(k) + Math.max(0, Math.min(9e8, Math.floor(+q.base) || 0)) }; },
-  draw(q, t, d) { const c = new Card(190, 70, `${num(d.n)} visits`); (styles[q.style] || styles.odometer)(c, t, d, q); return String(c); } };
+  draw(q, t, d) { const c = new Card(190, 70, `${num(d.n)} visit${d.n === 1 ? '' : 's'}`); (styles[q.style] || styles.odometer)(c, t, d, q); return String(c); } };
