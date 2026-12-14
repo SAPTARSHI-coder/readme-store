@@ -3,7 +3,7 @@
 Your project as a show: a player with subtitles, end credits, or the next episode.
 
 ```md
-![Episode](https://YOUR-STORE.vercel.app/episode?style=player)
+![Episode](https://readme-store.coldempire.de/episode?style=player)
 ```
 
 Or as a file, with no server:

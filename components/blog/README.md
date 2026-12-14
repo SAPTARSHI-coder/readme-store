@@ -3,7 +3,7 @@
 Your latest posts as a list, a newspaper front page or books on a shelf. Use it instead of blog-post-workflow.
 
 ```md
-![Blog posts](https://YOUR-STORE.vercel.app/blog?devto=your-dev-name&style=list)
+![Blog posts](https://readme-store.coldempire.de/blog?devto=your-dev-name&style=list)
 ```
 
 Or as a file, with no server:

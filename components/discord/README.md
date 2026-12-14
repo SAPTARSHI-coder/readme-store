@@ -3,7 +3,7 @@
 Whether you are around, and what you are playing or listening to. Join discord.gg/lanyard once, so the status can be read. Use it instead of lanyard-profile-readme.
 
 ```md
-![Discord status](https://YOUR-STORE.vercel.app/discord?id=22656&style=card)
+![Discord status](https://readme-store.coldempire.de/discord?id=22656&style=card)
 ```
 
 Or as a file, with no server:

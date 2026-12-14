@@ -3,7 +3,7 @@
 A new joke each day, all written for this store. Or tell your own. Use it instead of readme-jokes.
 
 ```md
-![Developer joke](https://YOUR-STORE.vercel.app/joke?style=chat)
+![Developer joke](https://readme-store.coldempire.de/joke?style=chat)
 ```
 
 Or as a file, with no server:

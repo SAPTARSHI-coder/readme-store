@@ -3,7 +3,7 @@
 What you write in, counted across your public repositories. Use it instead of github-readme-stats top languages.
 
 ```md
-![Languages](https://YOUR-STORE.vercel.app/languages?user=your-github-name&style=bar)
+![Languages](https://readme-store.coldempire.de/languages?user=your-github-name&style=bar)
 ```
 
 Or as a file, with no server:

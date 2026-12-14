@@ -3,7 +3,7 @@
 One repository with its description, language, stars and forks. The cover art is drawn from its name. Use it instead of github-readme-stats pins.
 
 ```md
-![Repository card](https://YOUR-STORE.vercel.app/repo?repo=owner/name&style=clean)
+![Repository card](https://readme-store.coldempire.de/repo?repo=owner/name&style=clean)
 ```
 
 Or as a file, with no server:

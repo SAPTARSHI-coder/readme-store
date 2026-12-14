@@ -3,7 +3,7 @@
 Downloads of a package, week by week for a year. Use it instead of npm download badges.
 
 ```md
-![npm package](https://YOUR-STORE.vercel.app/npm?package=react&style=chart)
+![npm package](https://readme-store.coldempire.de/npm?package=react&style=chart)
 ```
 
 Or as a file, with no server:

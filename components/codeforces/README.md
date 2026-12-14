@@ -3,7 +3,7 @@
 Your rating through every contest, over the rank colours. Use it instead of codeforces-readme-stats.
 
 ```md
-![Codeforces](https://YOUR-STORE.vercel.app/codeforces?user=your-name-there&style=climb)
+![Codeforces](https://readme-store.coldempire.de/codeforces?user=your-name-there&style=climb)
 ```
 
 Or as a file, with no server:

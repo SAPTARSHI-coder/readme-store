@@ -3,7 +3,7 @@
 How your project fits together, with data moving along the lines. Also copies as Mermaid. Use it instead of draw.io screenshots.
 
 ```md
-![System diagram](https://YOUR-STORE.vercel.app/diagram?style=services)
+![System diagram](https://readme-store.coldempire.de/diagram?style=services)
 ```
 
 Or as a file, with no server:

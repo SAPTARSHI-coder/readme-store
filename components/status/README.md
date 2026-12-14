@@ -3,7 +3,7 @@
 What you are up to: a pulsing pill, a list, a phone notice, a swinging door sign.
 
 ```md
-![Status](https://YOUR-STORE.vercel.app/status?style=pulse)
+![Status](https://readme-store.coldempire.de/status?style=pulse)
 ```
 
 Or as a file, with no server:

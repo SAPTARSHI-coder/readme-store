@@ -3,7 +3,7 @@
 The hours you are awake on GitHub, and whether that makes you an early bird or a night owl. Use it instead of profile-summary-cards productive time.
 
 ```md
-![Commit clock](https://YOUR-STORE.vercel.app/clock?user=your-github-name&style=dial)
+![Commit clock](https://readme-store.coldempire.de/clock?user=your-github-name&style=dial)
 ```
 
 Or as a file, with no server:

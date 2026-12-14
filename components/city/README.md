@@ -3,7 +3,7 @@
 One tower for every day of your year. The tallest one is your best day. Use it instead of github-profile-3d-contrib.
 
 ```md
-![3D year](https://YOUR-STORE.vercel.app/city?user=your-github-name&style=towers)
+![3D year](https://readme-store.coldempire.de/city?user=your-github-name&style=towers)
 ```
 
 Or as a file, with no server:

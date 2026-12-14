@@ -3,7 +3,7 @@
 What you are reading, with covers drawn for each title and how far you are.
 
 ```md
-![Bookshelf](https://YOUR-STORE.vercel.app/books?style=covers)
+![Bookshelf](https://readme-store.coldempire.de/books?style=covers)
 ```
 
 Or as a file, with no server:

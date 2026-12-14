@@ -3,7 +3,7 @@
 Section titles that match your world, numbered like chapters.
 
 ```md
-![Chapter heading](https://YOUR-STORE.vercel.app/chapter?style=powerup)
+![Chapter heading](https://readme-store.coldempire.de/chapter?style=powerup)
 ```
 
 Or as a file, with no server:

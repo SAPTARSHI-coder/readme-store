@@ -3,7 +3,7 @@
 Your live streak and numbers, inside the scene you picked. Use it instead of plain stats cards.
 
 ```md
-![Stats in a world](https://YOUR-STORE.vercel.app/saga?user=your-github-name&style=powerup)
+![Stats in a world](https://readme-store.coldempire.de/saga?user=your-github-name&style=powerup)
 ```
 
 Or as a file, with no server:

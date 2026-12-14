@@ -3,7 +3,7 @@
 A station board. Short text blinks on, long text scrolls.
 
 ```md
-![LED board](https://YOUR-STORE.vercel.app/led?style=amber)
+![LED board](https://readme-store.coldempire.de/led?style=amber)
 ```
 
 Or as a file, with no server:

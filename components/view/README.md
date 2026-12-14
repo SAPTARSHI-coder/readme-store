@@ -3,7 +3,7 @@
 The land of a world, with someone small in it. A banner that needs no words. Use it instead of wallpaper GIFs.
 
 ```md
-![Wide view](https://YOUR-STORE.vercel.app/view?style=powerup)
+![Wide view](https://readme-store.coldempire.de/view?style=powerup)
 ```
 
 Or as a file, with no server:

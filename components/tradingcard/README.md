@@ -3,7 +3,7 @@
 You, as a foil card or a wanted poster. Add your GitHub username and the stats are real.
 
 ```md
-![Trading card](https://YOUR-STORE.vercel.app/tradingcard?style=holo)
+![Trading card](https://readme-store.coldempire.de/tradingcard?style=holo)
 ```
 
 Or as a file, with no server:

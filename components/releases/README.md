@@ -3,7 +3,7 @@
 What you shipped lately, with big releases standing out.
 
 ```md
-![Releases](https://YOUR-STORE.vercel.app/releases?repo=owner/name&style=timeline)
+![Releases](https://readme-store.coldempire.de/releases?repo=owner/name&style=timeline)
 ```
 
 Or as a file, with no server:

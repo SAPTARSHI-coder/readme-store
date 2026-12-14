@@ -3,7 +3,7 @@
 Version and downloads of a Python package. Use it instead of pypi download badges.
 
 ```md
-![PyPI package](https://YOUR-STORE.vercel.app/pypi?package=react&style=card)
+![PyPI package](https://readme-store.coldempire.de/pypi?package=react&style=card)
 ```
 
 Or as a file, with no server:

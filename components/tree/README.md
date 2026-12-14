@@ -3,7 +3,7 @@
 Your folders with real file icons and short notes beside them.
 
 ```md
-![File tree](https://YOUR-STORE.vercel.app/tree?style=window)
+![File tree](https://readme-store.coldempire.de/tree?style=window)
 ```
 
 Or as a file, with no server:

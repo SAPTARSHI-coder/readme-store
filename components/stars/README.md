@@ -3,7 +3,7 @@
 How a repository collected its stars, as a chart or as a night sky with one star for each. Use it instead of star-history.
 
 ```md
-![Star history](https://YOUR-STORE.vercel.app/stars?repo=owner/name&style=line)
+![Star history](https://readme-store.coldempire.de/stars?repo=owner/name&style=line)
 ```
 
 Or as a file, with no server:

@@ -3,7 +3,7 @@
 Your own words in speech bubbles, printed in ink and dots.
 
 ```md
-![Manga strip](https://YOUR-STORE.vercel.app/manga?style=strip)
+![Manga strip](https://readme-store.coldempire.de/manga?style=strip)
 ```
 
 Or as a file, with no server:

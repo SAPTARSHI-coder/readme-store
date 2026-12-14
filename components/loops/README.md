@@ -3,7 +3,7 @@
 86 small scenes that repeat forever, drawn for this store. Each one is here as an SVG and as a GIF. Use it instead of copied GIFs.
 
 ```md
-![Loops](https://YOUR-STORE.vercel.app/loops?style=coffee)
+![Loops](https://readme-store.coldempire.de/loops?style=coffee)
 ```
 
 Or as a file, with no server:

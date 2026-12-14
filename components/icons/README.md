@@ -3,7 +3,7 @@
 135 technologies and 2,158 line icons, in sixteen looks. Use it instead of skillicons.dev.
 
 ```md
-![Tech icons](https://YOUR-STORE.vercel.app/icons?style=tiles)
+![Tech icons](https://readme-store.coldempire.de/icons?style=tiles)
 ```
 
 Or as a file, with no server:

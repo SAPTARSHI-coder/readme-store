@@ -3,7 +3,7 @@
 Introduce yourself like a visual novel, a pixel game, or a boss fight with a bug.
 
 ```md
-![Dialogue box](https://YOUR-STORE.vercel.app/dialogue?style=novel)
+![Dialogue box](https://readme-store.coldempire.de/dialogue?style=novel)
 ```
 
 Or as a file, with no server:

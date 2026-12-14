@@ -3,7 +3,7 @@
 A last picture for the bottom: a small boat, a campfire under the stars, a skyline or one quiet line. Use it instead of capsule-render footers.
 
 ```md
-![Footer](https://YOUR-STORE.vercel.app/footer?style=ocean)
+![Footer](https://readme-store.coldempire.de/footer?style=ocean)
 ```
 
 Or as a file, with no server:

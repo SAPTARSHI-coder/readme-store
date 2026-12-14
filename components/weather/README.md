@@ -3,7 +3,7 @@
 The sky where you are, with real rain, snow, night and storms. From Open-Meteo, no key. Use it instead of wttr.in pictures.
 
 ```md
-![Weather](https://YOUR-STORE.vercel.app/weather?city=Kolkata&style=scene)
+![Weather](https://readme-store.coldempire.de/weather?city=Kolkata&style=scene)
 ```
 
 Or as a file, with no server:

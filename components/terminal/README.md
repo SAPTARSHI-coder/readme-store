@@ -3,7 +3,7 @@
 A terminal that types your commands and prints the answers.
 
 ```md
-![Terminal](https://YOUR-STORE.vercel.app/terminal?style=mac)
+![Terminal](https://readme-store.coldempire.de/terminal?style=mac)
 ```
 
 Or as a file, with no server:

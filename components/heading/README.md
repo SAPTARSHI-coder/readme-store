@@ -3,7 +3,7 @@
 Titles for the parts of your README.
 
 ```md
-![Section heading](https://YOUR-STORE.vercel.app/heading?style=swoosh)
+![Section heading](https://readme-store.coldempire.de/heading?style=swoosh)
 ```
 
 Or as a file, with no server:

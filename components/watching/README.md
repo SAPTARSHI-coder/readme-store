@@ -3,7 +3,7 @@
 The anime and manga you are in the middle of, live from AniList, as tapes, a list or a ticket. Use it instead of anilist-stats cards.
 
 ```md
-![Watching now](https://YOUR-STORE.vercel.app/watching?user=your-name-there&style=shelf)
+![Watching now](https://readme-store.coldempire.de/watching?user=your-name-there&style=shelf)
 ```
 
 Or as a file, with no server:

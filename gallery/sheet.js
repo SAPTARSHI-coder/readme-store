@@ -22,5 +22,5 @@ const later = () => { clearTimeout(timer); timer = setTimeout(show, 260); };
 function show(words) {
   const L = Object.entries(FORMS).filter(([k]) => k === 'pic' ? !OWN.has(n) && n !== 'loops' : k !== 'mer' || n === 'diagram'); if (!L.some(([k]) => k === form)) form = 'md';
   if (words !== true) { const i = $('.sh-st>img', d), b = $('.sh-st', d), u = src(n, O); if (i.getAttribute('src') !== u) { b.classList.add('wait'); i.onload = i.onerror = () => b.classList.remove('wait'); i.src = u; } }
-  $('.sh-o .seg', d).replaceChildren(...L.map(([k, t]) => { const b = el(`<button type="button" aria-pressed="${k === form}">${t}</button>`); b.onclick = () => { form = k; show(true); }; return b; })); $('.sh-o select', d).hidden = form !== 'pic'; $('pre', d).textContent = code(); $('.sh-o>p', d).textContent = TIP[form] + (home && !['file', 'mer'].includes(form) ? ' Change YOUR-STORE once the store is online.' : '');
+  $('.sh-o .seg', d).replaceChildren(...L.map(([k, t]) => { const b = el(`<button type="button" aria-pressed="${k === form}">${t}</button>`); b.onclick = () => { form = k; show(true); }; return b; })); $('.sh-o select', d).hidden = form !== 'pic'; $('pre', d).textContent = code(); $('.sh-o>p', d).textContent = TIP[form];
 }

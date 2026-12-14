@@ -3,7 +3,7 @@
 Your stack in orbit, on a radar, as bars, or as a game character sheet.
 
 ```md
-![Skills](https://YOUR-STORE.vercel.app/skills?style=orbit)
+![Skills](https://readme-store.coldempire.de/skills?style=orbit)
 ```
 
 Or as a file, with no server:

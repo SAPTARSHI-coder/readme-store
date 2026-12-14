@@ -3,7 +3,7 @@
 Your photo, name, bio and totals, as a card, a conference badge or a cover. Use it instead of profile-summary-cards.
 
 ```md
-![Profile card](https://YOUR-STORE.vercel.app/profile?user=your-github-name&style=card)
+![Profile card](https://readme-store.coldempire.de/profile?user=your-github-name&style=card)
 ```
 
 Or as a file, with no server:

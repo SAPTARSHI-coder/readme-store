@@ -3,7 +3,7 @@
 Your bio in a nineties dialog, an early desktop or a pocket console.
 
 ```md
-![Retro computer](https://YOUR-STORE.vercel.app/retro?style=nineties)
+![Retro computer](https://readme-store.coldempire.de/retro?style=nineties)
 ```
 
 Or as a file, with no server:

@@ -3,7 +3,7 @@
 Solved problems by level, straight from LeetCode. Use it instead of leetcard.
 
 ```md
-![LeetCode](https://YOUR-STORE.vercel.app/leetcode?user=your-name-there&style=rings)
+![LeetCode](https://readme-store.coldempire.de/leetcode?user=your-name-there&style=rings)
 ```
 
 Or as a file, with no server:

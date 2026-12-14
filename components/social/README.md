@@ -3,7 +3,7 @@
 Buttons for where people can find you. Wrap each in your own link. Use it instead of shields.io social badges.
 
 ```md
-![Social button](https://YOUR-STORE.vercel.app/social?style=solid)
+![Social button](https://readme-store.coldempire.de/social?style=solid)
 ```
 
 Or as a file, with no server:

@@ -3,7 +3,7 @@
 What you have been doing on GitHub lately. Use it instead of github-activity-readme.
 
 ```md
-![Recent activity](https://YOUR-STORE.vercel.app/activity?user=your-github-name&style=feed)
+![Recent activity](https://readme-store.coldempire.de/activity?user=your-github-name&style=feed)
 ```
 
 Or as a file, with no server:

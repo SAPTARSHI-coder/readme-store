@@ -3,7 +3,7 @@
 A label and a value in twelve looks. It can show live numbers from GitHub and npm. Use it instead of shields.io.
 
 ```md
-![Badge](https://YOUR-STORE.vercel.app/badge?style=flat)
+![Badge](https://readme-store.coldempire.de/badge?style=flat)
 ```
 
 Or as a file, with no server:

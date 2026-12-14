@@ -3,7 +3,7 @@
 How many days in a row you have contributed, your best run and your total. Use it instead of streak-stats.
 
 ```md
-![Streak](https://YOUR-STORE.vercel.app/streak?user=your-github-name&style=flame)
+![Streak](https://readme-store.coldempire.de/streak?user=your-github-name&style=flame)
 ```
 
 Or as a file, with no server:

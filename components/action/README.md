@@ -3,7 +3,7 @@
 Deploy, run, star, sponsor. Wrap each one in your own link. Use it instead of official deploy buttons.
 
 ```md
-![Action button](https://YOUR-STORE.vercel.app/action?style=solid)
+![Action button](https://readme-store.coldempire.de/action?style=solid)
 ```
 
 Or as a file, with no server:

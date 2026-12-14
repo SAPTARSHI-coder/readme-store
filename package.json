@@ -28,12 +28,10 @@
     "check": "node cli.js lint README.md && node tools/loopcheck.mjs && node --test",
     "new": "node tools/new.mjs"
   },
-  "engines": {
-    "node": ">=20"
-  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/SAPTARSHI-coder/readme-store.git"
   },
-  "bugs": "https://github.com/SAPTARSHI-coder/readme-store/issues"
+  "bugs": "https://github.com/SAPTARSHI-coder/readme-store/issues",
+  "homepage": "https://readme-store.coldempire.de"
 }

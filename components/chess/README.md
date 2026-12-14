@@ -3,7 +3,7 @@
 Your ratings from Chess.com or Lichess. Use it instead of chess-stats-action.
 
 ```md
-![Chess](https://YOUR-STORE.vercel.app/chess?user=your-name-there&style=board)
+![Chess](https://readme-store.coldempire.de/chess?user=your-name-there&style=board)
 ```
 
 Or as a file, with no server:

@@ -3,7 +3,7 @@
 Your contributions day by day, over a month, a quarter or a year. Use it instead of github-readme-activity-graph.
 
 ```md
-![Contribution graph](https://YOUR-STORE.vercel.app/graph?user=your-github-name&style=area)
+![Contribution graph](https://readme-store.coldempire.de/graph?user=your-github-name&style=area)
 ```
 
 Or as a file, with no server:

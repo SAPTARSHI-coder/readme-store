@@ -3,7 +3,7 @@
 A header whose sky, sun, moon and greeting follow your own clock.
 
 ```md
-![Time of day](https://YOUR-STORE.vercel.app/daytime?style=sky)
+![Time of day](https://readme-store.coldempire.de/daytime?style=sky)
 ```
 
 Or as a file, with no server:

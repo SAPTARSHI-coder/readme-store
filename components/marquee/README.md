@@ -3,7 +3,7 @@
 Words that slide past forever. Good for your stack.
 
 ```md
-![Scrolling ticker](https://YOUR-STORE.vercel.app/marquee?style=pills)
+![Scrolling ticker](https://readme-store.coldempire.de/marquee?style=pills)
 ```
 
 Or as a file, with no server:

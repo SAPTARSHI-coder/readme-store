@@ -3,7 +3,7 @@
 Glass tubes on a brick wall, with the flicker.
 
 ```md
-![Neon sign](https://YOUR-STORE.vercel.app/neon?style=brick)
+![Neon sign](https://readme-store.coldempire.de/neon?style=brick)
 ```
 
 Or as a file, with no server:

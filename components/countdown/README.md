@@ -3,7 +3,7 @@
 Days until something, or days since.
 
 ```md
-![Countdown](https://YOUR-STORE.vercel.app/countdown?style=flip)
+![Countdown](https://readme-store.coldempire.de/countdown?style=flip)
 ```
 
 Or as a file, with no server:

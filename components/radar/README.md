@@ -3,7 +3,7 @@
 What you know well sits in the middle. What you are trying out blinks at the edge.
 
 ```md
-![Learning radar](https://YOUR-STORE.vercel.app/radar?style=sweep)
+![Learning radar](https://readme-store.coldempire.de/radar?style=sweep)
 ```
 
 Or as a file, with no server:

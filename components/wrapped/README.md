@@ -3,7 +3,7 @@
 Your year on GitHub as a poster or a strip.
 
 ```md
-![Year wrapped](https://YOUR-STORE.vercel.app/wrapped?user=your-github-name&style=poster)
+![Year wrapped](https://readme-store.coldempire.de/wrapped?user=your-github-name&style=poster)
 ```
 
 Or as a file, with no server:

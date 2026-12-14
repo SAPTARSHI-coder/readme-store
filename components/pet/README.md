@@ -3,7 +3,7 @@
 A small ghost that eats commits. It hatches, grows up and fills its room with what you build. Use it instead of GitAnimals and virtual pets.
 
 ```md
-![Blip, your pet](https://YOUR-STORE.vercel.app/pet?user=your-github-name&style=room)
+![Blip, your pet](https://readme-store.coldempire.de/pet?user=your-github-name&style=room)
 ```
 
 Or as a file, with no server:

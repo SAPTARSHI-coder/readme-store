@@ -3,7 +3,7 @@
 Your contribution calendar in squares, dots, hexagons, hearts or stars, or as an arcade game that eats them. Use it instead of ghchart and snk.
 
 ```md
-![Calendar](https://YOUR-STORE.vercel.app/calendar?user=your-github-name&style=square)
+![Calendar](https://readme-store.coldempire.de/calendar?user=your-github-name&style=square)
 ```
 
 Or as a file, with no server:

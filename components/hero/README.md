@@ -3,7 +3,7 @@
 Make your own anime character. They blink, breathe and wait for you to push.
 
 ```md
-![Character maker](https://YOUR-STORE.vercel.app/hero?style=portrait)
+![Character maker](https://readme-store.coldempire.de/hero?style=portrait)
 ```
 
 Or as a file, with no server:

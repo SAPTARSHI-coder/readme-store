@@ -3,7 +3,7 @@
 Show something you made in a browser, on a phone, in a folder or under a spotlight.
 
 ```md
-![Project showcase](https://YOUR-STORE.vercel.app/project?style=browser)
+![Project showcase](https://readme-store.coldempire.de/project?style=browser)
 ```
 
 Or as a file, with no server:

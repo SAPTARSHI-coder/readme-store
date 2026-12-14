@@ -3,7 +3,7 @@
 Who you are in one tidy grid: face, role, place, status, stack and a button.
 
 ```md
-![Bento card](https://YOUR-STORE.vercel.app/bento?style=grid)
+![Bento card](https://readme-store.coldempire.de/bento?style=grid)
 ```
 
 Or as a file, with no server:

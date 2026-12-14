@@ -3,7 +3,7 @@
 Reputation and medals. Use it instead of stackoverflow-readme-stats.
 
 ```md
-![Stack Overflow](https://YOUR-STORE.vercel.app/stackoverflow?id=22656&style=card)
+![Stack Overflow](https://readme-store.coldempire.de/stackoverflow?id=22656&style=card)
 ```
 
 Or as a file, with no server:

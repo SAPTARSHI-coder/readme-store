@@ -3,7 +3,7 @@
 A line between sections with the emblem of your world racing across it.
 
 ```md
-![World divider](https://YOUR-STORE.vercel.app/trail?style=powerup)
+![World divider](https://readme-store.coldempire.de/trail?style=powerup)
 ```
 
 Or as a file, with no server:

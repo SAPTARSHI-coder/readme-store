@@ -3,7 +3,7 @@
 A score and a friendly roast of a profile README. It jokes about the page, never the person.
 
 ```md
-![README report](https://YOUR-STORE.vercel.app/verdict?user=your-github-name&style=report)
+![README report](https://readme-store.coldempire.de/verdict?user=your-github-name&style=report)
 ```
 
 Or as a file, with no server:

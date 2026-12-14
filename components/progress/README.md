@@ -3,7 +3,7 @@
 How far along you are: a bar, a tank of water, a battery, a climb. Use it instead of progress-bar.dev.
 
 ```md
-![Progress](https://YOUR-STORE.vercel.app/progress?style=bar)
+![Progress](https://readme-store.coldempire.de/progress?style=bar)
 ```
 
 Or as a file, with no server:

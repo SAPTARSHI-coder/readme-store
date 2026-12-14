@@ -3,7 +3,7 @@
 The store's own ghost in 26 moods, from shipping to sleeping. It can say something too.
 
 ```md
-![Blip the ghost](https://YOUR-STORE.vercel.app/mascot?style=hello)
+![Blip the ghost](https://readme-store.coldempire.de/mascot?style=hello)
 ```
 
 Or as a file, with no server:

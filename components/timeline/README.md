@@ -3,7 +3,7 @@
 Your story as a line, a metro map, a road trip or a git log.
 
 ```md
-![Timeline](https://YOUR-STORE.vercel.app/timeline?style=line)
+![Timeline](https://readme-store.coldempire.de/timeline?style=line)
 ```
 
 Or as a file, with no server:

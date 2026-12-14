@@ -4,18 +4,20 @@
 
 24 anime and series worlds for your GitHub README. Pick one and the whole page follows: poster, stats, cards, loops. All of it moves, all of it matches.
 
+**[Play your year](https://readme-store.coldempire.de/season)** or **[step into the store](https://readme-store.coldempire.de)**. No login, no install.
+
 <p align="center"><img src="gallery/readme/worlds.webp" width="100%" alt="The posters of all 24 worlds, from Power Up to Dead Road"></p>
 
 ## Your year, as an anime season
 
 <p align="center"><img src="gallery/readme/season.webp" width="100%" alt="Six season posters: a fox shrine, a ronin, neon rain, a magical girl, a tide and a dungeon"></p>
 
-Open `/season`, type a GitHub username, and watch the year in seven scenes: how much, how long, the biggest day, the favourite weekday, the main language, and the kind of hero it all makes you. There are 14 kinds, from *The Unbroken* to *The Origin Story*, and each one says why, with the number behind it.
+Open [`/season`](https://readme-store.coldempire.de/season), type a GitHub username, and watch the year in seven scenes: how much, how long, the biggest day, the favourite weekday, the main language, and the kind of hero it all makes you. There are 14 kinds, from *The Unbroken* to *The Origin Story*, and each one says why, with the number behind it.
 
 Save it as a picture for a story, a post or a banner, or as an MP4. Both are made in the browser, so nothing is uploaded. Or put it in your README:
 
 ```md
-![My year](https://YOUR-STORE.vercel.app/season?user=your-name)
+![My year](https://readme-store.coldempire.de/season.svg?user=your-name)
 ```
 
 ## Blip lives here
@@ -94,13 +96,13 @@ node cli.js readme project repo1=owner/name out=my-readme
 node cli.js streak user=your-name style=wide out=assets/streak.svg
 ```
 
-**As links**, once you put this folder on Vercel with a `GITHUB_TOKEN`:
+**As links.** Nothing to set up:
 
 ```md
-![Streak](https://YOUR-STORE.vercel.app/streak?user=your-name&style=wide)
+![Streak](https://readme-store.coldempire.de/streak?user=your-name&style=wide)
 ```
 
-The token stays on the server. People who use your links never see it. More visitors than one token can handle? `GITHUB_TOKENS` takes several, separated by commas, and with `KV_REST_API_URL` and `KV_REST_API_TOKEN` (Vercel KV or Upstash) all servers share what they have already asked. `ONLY_USERS=name1,name2` keeps a server to yourself.
+Want your own? Put this folder on Vercel with a `GITHUB_TOKEN`, a classic token with no scopes ticked. It stays on the server, and people who use your links never see it. More visitors than one token can handle? `GITHUB_TOKENS` takes several, separated by commas, and with `KV_REST_API_URL` and `KV_REST_API_TOKEN` (Vercel KV or Upstash) all servers share what they have already asked. `ONLY_USERS=name1,name2` keeps a server to yourself.
 
 **On a schedule**, with the GitHub Action. Put this in `readme-store.json`, then run the Action from a workflow that commits the result:
 

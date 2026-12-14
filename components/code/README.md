@@ -3,7 +3,7 @@
 A bit of code as a picture, coloured like your editor. Use it instead of Carbon screenshots.
 
 ```md
-![Code card](https://YOUR-STORE.vercel.app/code?style=window)
+![Code card](https://readme-store.coldempire.de/code?style=window)
 ```
 
 Or as a file, with no server:

@@ -3,7 +3,7 @@
 A wide, moving picture for the top or the bottom of your README. Use it instead of capsule-render.
 
 ```md
-![Banner](https://YOUR-STORE.vercel.app/banner?style=wave)
+![Banner](https://readme-store.coldempire.de/banner?style=wave)
 ```
 
 Or as a file, with no server:

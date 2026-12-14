@@ -3,7 +3,7 @@
 A tall poster with your name as the title. One for each of the 24 worlds. Use it instead of wallpaper GIFs.
 
 ```md
-![Film poster](https://YOUR-STORE.vercel.app/cover?style=powerup)
+![Film poster](https://readme-store.coldempire.de/cover?style=powerup)
 ```
 
 Or as a file, with no server:

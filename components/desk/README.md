@@ -3,7 +3,7 @@
 Your desk in 3D: one to three monitors, glowing keys, a lamp, a plant and a cat.
 
 ```md
-![Isometric desk](https://YOUR-STORE.vercel.app/desk?style=night)
+![Isometric desk](https://readme-store.coldempire.de/desk?style=night)
 ```
 
 Or as a file, with no server:

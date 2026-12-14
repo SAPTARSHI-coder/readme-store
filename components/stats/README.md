@@ -3,7 +3,7 @@
 Stars, commits, pull requests, issues, followers and more. Use it instead of github-readme-stats.
 
 ```md
-![Stats](https://YOUR-STORE.vercel.app/stats?user=your-github-name&style=grid)
+![Stats](https://readme-store.coldempire.de/stats?user=your-github-name&style=grid)
 ```
 
 Or as a file, with no server:

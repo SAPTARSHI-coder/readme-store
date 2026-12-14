@@ -3,7 +3,7 @@
 Your own words, or a new quote each day. Use it instead of github-readme-quotes.
 
 ```md
-![Quote](https://YOUR-STORE.vercel.app/quote?style=card)
+![Quote](https://readme-store.coldempire.de/quote?style=card)
 ```
 
 Or as a file, with no server:

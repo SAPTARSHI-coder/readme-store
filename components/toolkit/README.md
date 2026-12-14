@@ -3,7 +3,7 @@
 Your stack sorted into frontend, backend, cloud and the rest, with dots for how well you know it.
 
 ```md
-![Skill groups](https://YOUR-STORE.vercel.app/toolkit?style=tiles)
+![Skill groups](https://readme-store.coldempire.de/toolkit?style=tiles)
 ```
 
 Or as a file, with no server:

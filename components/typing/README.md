@@ -3,7 +3,7 @@
 Lines that type themselves, wait, and make room for the next one. Use it instead of readme-typing-svg.
 
 ```md
-![Typing text](https://YOUR-STORE.vercel.app/typing?style=plain)
+![Typing text](https://readme-store.coldempire.de/typing?style=plain)
 ```
 
 Or as a file, with no server:

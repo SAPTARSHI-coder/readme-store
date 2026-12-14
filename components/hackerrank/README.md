@@ -3,7 +3,7 @@
 Your badges and their stars, read live from your profile. Use it instead of hackerrank-readme-badges.
 
 ```md
-![HackerRank](https://YOUR-STORE.vercel.app/hackerrank?user=your-name-there&style=hexes)
+![HackerRank](https://readme-store.coldempire.de/hackerrank?user=your-name-there&style=hexes)
 ```
 
 Or as a file, with no server:

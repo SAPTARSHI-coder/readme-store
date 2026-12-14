@@ -3,7 +3,7 @@
 Awards for real totals, from bronze to diamond, with the next level always in sight. Use it instead of github-profile-trophy.
 
 ```md
-![Trophies](https://YOUR-STORE.vercel.app/trophies?user=your-github-name&style=cups)
+![Trophies](https://readme-store.coldempire.de/trophies?user=your-github-name&style=cups)
 ```
 
 Or as a file, with no server:

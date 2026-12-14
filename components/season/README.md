@@ -3,7 +3,7 @@
 Your year on GitHub as the opening of a show, with the kind of hero it made you. Use it instead of GitHub Wrapped pictures.
 
 ```md
-![Your year as a season](https://YOUR-STORE.vercel.app/season?user=your-github-name&style=yours)
+![Your year as a season](https://readme-store.coldempire.de/season?user=your-github-name&style=yours)
 ```
 
 Or as a file, with no server:

@@ -3,7 +3,7 @@
 Lines between sections that move a little: a train, a cat, a heartbeat, paw prints. Use it instead of copied GIF lines.
 
 ```md
-![Divider](https://YOUR-STORE.vercel.app/divider?style=rainbow)
+![Divider](https://readme-store.coldempire.de/divider?style=rainbow)
 ```
 
 Or as a file, with no server:

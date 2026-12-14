@@ -3,7 +3,7 @@
 Everyone who helped, as a wall, a stack, a honeycomb or a galaxy sized by commits. Use it instead of contrib.rocks.
 
 ```md
-![Contributors](https://YOUR-STORE.vercel.app/contributors?repo=owner/name&style=wall)
+![Contributors](https://readme-store.coldempire.de/contributors?repo=owner/name&style=wall)
 ```
 
 Or as a file, with no server:

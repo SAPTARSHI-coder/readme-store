@@ -3,7 +3,7 @@
 Your name as the title card of a show. 24 worlds, all moving. Use it instead of borrowed anime GIFs.
 
 ```md
-![World poster](https://YOUR-STORE.vercel.app/poster?style=powerup)
+![World poster](https://readme-store.coldempire.de/poster?style=powerup)
 ```
 
 Or as a file, with no server:
