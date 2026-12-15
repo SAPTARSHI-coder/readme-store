@@ -6,7 +6,7 @@ import { LANGS } from './lang.js';
 import { DEMO } from './demo.js';
 import { icon } from './icons.js';
 import * as gh from './github.js';
-const HEX = new Set(['color', 'color2', 'bg', 'fg', 'accent', 'accent2', 'accent3', 'hair', 'eyes', 'skin', 'wear', 'trim', 'light']), NUM = new Set(['radius', 'size', 'width', 'height', 'speed', 'pause', 'hold', 'perline', 'count', 'weight', 'tz', 'n', 'days', 'columns', 'digits', 'max', 'base', 'stroke', 'glow', 'scale']), PICK = { motion: ['subtle', 'normal', 'hyper', 'static'], type: ['geist', 'mono', 'serif', 'pixel'], lang: Object.keys(LANGS), pattern: ['none', 'dots', 'grid', 'lines', 'tone', 'spot', 'mesh', 'glass', 'scan'], shadow: ['none', 'hard'], align: ['left', 'center'], font: ['sans', 'mono', 'serif', 'italic', 'pixel'], units: ['c', 'f'], __proto__: null };
+const HEX = new Set(['color', 'color2', 'bg', 'fg', 'accent', 'accent2', 'accent3', 'hair', 'eyes', 'skin', 'wear', 'trim', 'light']), NUM = new Set(['radius', 'size', 'width', 'height', 'crop', 'speed', 'pause', 'hold', 'perline', 'count', 'weight', 'tz', 'n', 'days', 'columns', 'digits', 'max', 'base', 'stroke', 'glow', 'scale']), PICK = { motion: ['subtle', 'normal', 'hyper', 'static'], type: ['geist', 'mono', 'serif', 'pixel'], lang: Object.keys(LANGS), pattern: ['none', 'dots', 'grid', 'lines', 'tone', 'spot', 'mesh', 'glass', 'scan'], shadow: ['none', 'hard'], align: ['left', 'center'], font: ['sans', 'mono', 'serif', 'italic', 'pixel'], units: ['c', 'f'], __proto__: null };
 export const hex = v => { const m = String(v).trim().match(/^#?([\da-f]{3}|[\da-f]{6})$/i); return m ? '#' + (m[1].length === 3 ? [...m[1]].map(c => c + c).join('') : m[1]).toUpperCase() : ''; };
 /** keep only what a component can use, in the shape it expects */
 export function clean(raw) {
@@ -38,6 +38,7 @@ const PACE = { subtle: 1.9, hyper: .5 };
 export function finish(svg, q) {
   const k = PACE[q.motion]; if (k) { const s = v => String(+(v * k).toFixed(3)); svg = svg.replace(/(animation:[\w-]+ )([\d.]+)s( -?[\d.]+s)?/g, (m, a, d, e) => `${a}${s(d)}s${e ? ' ' + s(parseFloat(e)) + 's' : ''}`).replace(/\b(dur|begin)="(-?[\d.]+)s"/g, (m, a, d) => `${a}="${s(d)}s"`); }
   if (q.motion === 'static') svg = svg.replace(/<animate(Transform|Motion)?\b[^>]*\/>/g, '').replace(/<animateMotion\b[^>]*>.*?<\/animateMotion>/g, '').replace('<style>', '<style>*{animation:none!important}');
+  if (q.crop) svg = svg.replace(/ width="([\d.]+)" height="([\d.]+)" viewBox="0 0 ([\d.]+) ([\d.]+)"/, (m, w, h, vw, vh) => { const c = Math.max(120, Math.min(+vw, +q.crop)); return ` width="${c}" height="${h}" viewBox="0 0 ${c} ${vh}"`; });        // keep the left part: a phone version of a wide title
   if (q.scale) { const z = Math.min(3, Math.max(.3, +q.scale)); svg = svg.replace(/ width="([\d.]+)" height="([\d.]+)"/, (m, w, h) => ` width="${+(w * z).toFixed(1)}" height="${+(h * z).toFixed(1)}"`); }
   return svg;
 }

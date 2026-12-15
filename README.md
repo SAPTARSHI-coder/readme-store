@@ -160,6 +160,15 @@ It says what GitHub would remove or break: scripts and styles, unclosed tags, pi
 | `pattern` | `none`, `dots`, `grid`, `lines`, `tone`, `spot`, `mesh`, `glass`, `scan` |
 | `radius` `stroke` `glow` `scale` | corners, outline, glow from 0 to 100, size |
 | `shadow=hard` `border=0` `clear=1` | a hard shadow, no outline, no background |
+| `crop` | keep only the left part, in pixels: a narrower title for phones |
+
+### A new world on every reload
+
+Put `shuffle` where a world or theme goes (`style=shuffle`, `theme=shuffle` or `world=shuffle`) and give every picture of your README the same `deck`, like your username. Each visit shows the next of the 24 worlds, and all the pictures of one visit agree. In words, `{world}`, `{n}` and `{count}` become the world's name, its number and 24.
+
+```md
+![](https://readme-store.coldempire.de/chapter.svg?style=shuffle&deck=your-name&n=1&text=World+{n}+of+{count}:+{world})
+```
 
 ## Make your own
 

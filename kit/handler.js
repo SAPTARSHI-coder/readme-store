@@ -8,6 +8,7 @@ import { LANGS } from './lang.js';
 import { LOGOS, SOCIAL } from './logos.js';
 import { LUCIDE } from './icons.js';
 import { WORLDS } from '../worlds/index.js';
+import { deal, words } from './shuffle.js';
 import { HAIR, MOOD, WEAR, EXTRA } from './hero.js';
 import { SCENES } from '../loops/scenes.js';
 import { roast } from './roast.js';
@@ -60,6 +61,8 @@ export async function handle(url, accept = '', host = '') {
   const ask = { __proto__: null, 'roast.json': report, 'who.json': who, 'season.json': year }[path]; if (ask) { let out; try { out = await ask(u.searchParams.get('user') || '', u.searchParams); } catch (e) { const mine = e instanceof gh.Oops; if (!mine) console.error(`[${path}]`, e); out = { error: mine ? e.message : 'That did not work', hint: e.hint || 'Try again in a minute', ...(e.gone ? { gone: true } : {}) }; } return { status: 200, body: JSON.stringify(out), headers: { 'Content-Type': 'application/json', 'Cache-Control': out.error ? 'no-store' : 'public, max-age=600, s-maxage=3600, stale-while-revalidate=86400', ...SAFE } }; }
   if (path === 'favicon.ico') return { status: 204, body: '', headers: SAFE };
   const name = path.replace(/\.svg$/, ''); if (!COMPONENTS.has(name) && /text\/html/.test(accept)) return html('404', 404);
-  const q = u.searchParams, r = await render(name, q, { demo: q.get('demo') === '1' });
-  return { status: r.status, body: r.svg, headers: { 'Content-Type': 'image/svg+xml; charset=utf-8', ...(r.ok ? {} : { 'X-Store': 'note' }), 'Cache-Control': path.startsWith('views') ? 'no-cache, no-store, max-age=0, must-revalidate' : !r.ok ? 'public, max-age=60, s-maxage=60' : r.live ? 'public, max-age=3600, s-maxage=7200, stale-while-revalidate=604800' : 'public, max-age=3600, s-maxage=86400', 'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; img-src data:", 'Access-Control-Allow-Origin': '*', ...SAFE } };
+  const q = u.searchParams, shuffled = ['style', 'theme', 'world'].some(k => q.get(k) === 'shuffle'); let dealt = '';
+  if (shuffled) { const w = dealt = await deal(q.get('deck') || q.get('user') || ''); for (const k of ['style', 'theme', 'world']) if (q.get(k) === 'shuffle') q.set(k, w); for (const [k, v] of [...q]) if (v.includes('{')) q.set(k, words(v, w)); }
+  const r = await render(name, q, { demo: q.get('demo') === '1' });
+  return { status: r.status, body: r.svg, headers: { 'Content-Type': 'image/svg+xml; charset=utf-8', ...(r.ok ? {} : { 'X-Store': 'note' }), 'Cache-Control': path.startsWith('views') || shuffled ? 'no-cache, no-store, max-age=0, must-revalidate' : !r.ok ? 'public, max-age=60, s-maxage=60' : r.live ? 'public, max-age=3600, s-maxage=7200, stale-while-revalidate=604800' : 'public, max-age=3600, s-maxage=86400', 'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; img-src data:", 'Access-Control-Allow-Origin': '*', ...(dealt ? { 'X-World': dealt } : {}), ...SAFE } };
 }
